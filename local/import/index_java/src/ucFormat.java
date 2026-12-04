@@ -145,6 +145,11 @@ public class ucFormat
                                                 result.add("VideoGame");
 						result.add("OnlineVideoGame");
                                         }
+                                        if (str.contains("emaps"))
+                                        {
+                                                result.add("Emap");
+                                                result.add("Map");
+                                        }
 				}
                                 if(fld928.getSubfield('p') != null)
                                 {
@@ -499,30 +504,6 @@ public class ucFormat
                         }
 		}
 
-                Iterator iter928emaps = df928List.iterator();
-		{
-			DataField fld928;
-                        while(iter928emaps.hasNext())
-			{
-                                fld928 = (DataField) iter928emaps.next();
-                                if(fld928.getSubfield('g') != null)
-                                {
-                                        if ( fld928.getSubfield('g').getData().contains("emaps"))
-					{
-				                // check the Leader at position 6
-                				leaderBit6 = leader.charAt(6);
-                				switch (Character.toUpperCase(leaderBit6)) 
-						{
-							case 'E':
-                					case 'F':
-								result.add("Emap"); //System.out.println("~~~I'm IN EMAPs~~~");  
-								break;
-						}
-					}
-				}	
-			}
-		}
-
 
 		// check the 006 - this is a repeating field
 
@@ -825,6 +806,7 @@ public class ucFormat
 			break;
 		case 'E':
 		case 'F':
+                        result.add("Emap");  // ch
 			result.add("Map");  // ch
 			break;
 		case 'I':
